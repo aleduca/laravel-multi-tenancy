@@ -1,7 +1,17 @@
 <?php
 
+use App\Models\Tenant;
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+	$tenant = Tenant::find('empresa2');
+
+	tenancy()->initialize($tenant);
+
+	// dd(tenant()->id);
+
+	dd(User::all());
+
+	return view('welcome');
 });
