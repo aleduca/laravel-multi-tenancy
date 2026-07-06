@@ -11,7 +11,8 @@ Route::get('/', function () {
 
 	// dd(tenant()->id);
 
-	dd(User::all());
+	// User::withoutTenancy()->get();
+	User::all();
 
 	return view('welcome');
 });

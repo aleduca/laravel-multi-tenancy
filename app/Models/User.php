@@ -7,6 +7,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
@@ -19,7 +20,7 @@ class User extends Authenticatable
 	use HasFactory, Notifiable, BelongsToTenant;
 
 	/**
-	 * Get the attributes that should be cast.
+	* Get the attributes that should be cast.
 	 *
 	 * @return array<string, string>
 	 */
@@ -29,5 +30,15 @@ class User extends Authenticatable
 			'email_verified_at' => 'datetime',
 			'password' => 'hashed',
 		];
+	}
+
+	public function posts():HasMany
+	{
+		return $this->hasMany(Post::class);
+	}
+
+	public function comments():HasMany
+	{
+		return $this->hasMany(Comment::class);
 	}
 }
