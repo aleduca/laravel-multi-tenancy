@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
-use Stancl\Tenancy\Middleware\InitializeTenancyByPath;
+use Stancl\Tenancy\Middleware\InitializeTenancyBySubdomain;
+use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,22 +19,20 @@ use Stancl\Tenancy\Middleware\InitializeTenancyByPath;
 |
 */
 
-Route::group([
-	'prefix' => '/{tenant}',
-	'middleware' => [InitializeTenancyByPath::class],
-], function () {
+Route::middleware([
+	'web',
+	InitializeTenancyBySubdomain::class,
+	PreventAccessFromCentralDomains::class,
+])->group(function () {
 	Route::get('/', function () {
 		User::all();
 
-		return view('welcome');
-		// dd('tenant.php executed and tenant found:' . tenant('id'));
-	});
+		dd('tenant');
 
-	Route::get('/signup', function () {
-		dd('signup page executed and tenant found:' . tenant('id'));
+		return view('welcome');
 	});
 });
 
-InitializeTenancyByPath::$onFail = function ($exception, $request, $next) {
+InitializeTenancyBySubdomain::$onFail = function ($exception, $request, $next) {
 	dd('error');
 };

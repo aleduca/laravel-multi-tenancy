@@ -4,14 +4,22 @@ use App\Models\Post;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-	User::all();
+// routes/web.php, api.php or any other central route files you have
 
-	return view('welcome');
-})->name('home');
+foreach (config('tenancy.central_domains') as $domain) {
+	Route::domain($domain)->group(function () {
+		Route::get('/', function () {
+			User::all();
 
-Route::get('/empresa', function () {
-	Post::all();
+			dd('home');
 
-	return view('welcome');
-})->name('home');
+			return view('welcome');
+		})->name('home');
+
+		Route::get('/empresa', function () {
+			Post::all();
+
+			return view('welcome');
+		})->name('home');
+	});
+}
