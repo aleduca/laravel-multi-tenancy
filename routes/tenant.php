@@ -27,8 +27,6 @@ Route::middleware([
 	Route::get('/', function () {
 		User::all();
 
-		dd('tenant');
-
 		return view('welcome');
 	});
 });

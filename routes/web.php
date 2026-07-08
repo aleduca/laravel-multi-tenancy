@@ -11,8 +11,6 @@ foreach (config('tenancy.central_domains') as $domain) {
 		Route::get('/', function () {
 			User::all();
 
-			dd('home');
-
 			return view('welcome');
 		})->name('home');
 
