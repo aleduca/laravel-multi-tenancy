@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
+use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
+use Stancl\Tenancy\Middleware\InitializeTenancyByDomainOrSubdomain;
 use Stancl\Tenancy\Middleware\InitializeTenancyBySubdomain;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
@@ -21,16 +23,20 @@ use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
 Route::middleware([
 	'web',
-	InitializeTenancyBySubdomain::class,
+	InitializeTenancyByDomainOrSubdomain::class,
 	PreventAccessFromCentralDomains::class,
 ])->group(function () {
-	Route::get('/', function () {
+	Route::get('/dashboard', function () {
 		User::all();
 
 		return view('welcome');
 	});
 });
 
+InitializeTenancyByDomain::$onFail = function ($exception, $request, $next) {
+	dd('error domain');
+};
+
 InitializeTenancyBySubdomain::$onFail = function ($exception, $request, $next) {
-	dd('error');
+	dd('error subdomain');
 };
