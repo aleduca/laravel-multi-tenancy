@@ -14,6 +14,7 @@ foreach (config('tenancy.central_domains') as $domain) {
 			return view('welcome');
 		})->name('home');
 
+
 		Route::get('/empresa', function () {
 			Post::all();
 
