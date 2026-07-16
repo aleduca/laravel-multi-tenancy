@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Tenants\TenantDashboardController;
+use App\Http\Controllers\Tenants\TenantHomeController;
 use App\Http\Middleware\TenantCanAccess;
-use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomainOrSubdomain;
@@ -26,19 +27,11 @@ Route::middleware([
 	'web',
 	InitializeTenancyByDomainOrSubdomain::class,
 	PreventAccessFromCentralDomains::class,
-	TenantCanAccess::class,
+	// TenantCanAccess::class,
 ])->group(function () {
-	Route::get('/', function () {
-		// dd(tenant('language'));
+	Route::get('/', [TenantHomeController::class, 'index'])->name('tenant.home');
 
-		return view('welcome');
-	})->withoutMiddleware(TenantCanAccess::class)->name('tenant.home');
-
-	Route::get('/dashboard', function () {
-		User::all();
-
-		return view('welcome');
-	});
+	Route::get('/dashboard', [TenantDashboardController::class, 'index'])->name('tenant.dashboard');
 });
 
 InitializeTenancyByDomain::$onFail = function ($exception, $request, $next) {
