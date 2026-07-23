@@ -5,7 +5,6 @@ namespace App\Http\Controllers\tenants;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class TenantRegisterController extends Controller
 {
@@ -18,7 +17,7 @@ class TenantRegisterController extends Controller
 	{
 		$data = $request->validate([
 			'name' => 'required',
-			'email' => Rule::unique('users')->where('tenant_id', tenant('id')),
+			'email' => 'unique:users',
 			// 'email' => tenant()->unique('users'),
 			'password' => 'required',
 		]);
