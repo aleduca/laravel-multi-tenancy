@@ -14,7 +14,6 @@ return new class extends Migration {
 			$table->id();
 			$table->string('title');
 			$table->string('slug')->unique();
-			$table->string('tenant_id')->nullable();
 			$table->foreignId('user_id')->constrained()->cascadeOnDelete();
 			$table->text('content')->nullable();
 			$table->timestamps();

@@ -24,7 +24,6 @@ class PostFactory extends Factory
 			'title' => $title,
 			'slug' => $this->faker->slug(),
 			'user_id' => User::inRandomOrder()->value('id') ?? User::factory()->create()->id,
-			'tenant_id' => $this->faker->randomElement(['empresa1', 'empresa2', 'empresa3']),
 			'content' => $this->faker->paragraphs(4, true),
 		];
 	}
