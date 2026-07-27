@@ -13,7 +13,7 @@ return new class extends Migration {
 		Schema::create('avatar', function (Blueprint $table) {
 			$table->id();
 			$table->string('path');
-			$table->foreignId('user_id')->constrained('users');
+			$table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
 			$table->timestamps();
 		});
 	}
