@@ -15,68 +15,15 @@
 
 <body class="min-h-screen bg-slate-950">
 
-    <div class="min-h-screen grid lg:grid-cols-2">
-
-        <!-- Lado esquerdo -->
-        <section
-            class="hidden lg:flex flex-col justify-center bg-gradient-to-br from-slate-900 via-slate-950 to-black px-16">
-
-            <div class="max-w-lg">
-
-                <div
-                    class="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-red-600 text-2xl font-bold text-white">
-                    S
-                </div>
-
-                <h1 class="mt-8 text-5xl font-bold text-white leading-tight">
-
-                    {{ tenant()->name ?? 'Meu SaaS' }}
-
-                </h1>
-
-                <p class="mt-6 text-lg leading-8 text-slate-400">
-
-                    Plataforma desenvolvida para empresas que desejam gerenciar seus
-                    clientes, produtos e processos em um ambiente seguro e isolado.
-
-                </p>
-
-                <div class="mt-12 space-y-5">
-
-                    <div class="flex items-center gap-3 text-slate-300">
-                        <div class="h-2 w-2 rounded-full bg-green-500"></div>
-                        Ambiente exclusivo para sua empresa
-                    </div>
-
-                    <div class="flex items-center gap-3 text-slate-300">
-                        <div class="h-2 w-2 rounded-full bg-green-500"></div>
-                        Dados isolados entre tenants
-                    </div>
-
-                    <div class="flex items-center gap-3 text-slate-300">
-                        <div class="h-2 w-2 rounded-full bg-green-500"></div>
-                        Segurança e alta disponibilidade
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- Lado direito -->
-        <section
-            class="flex items-center justify-center px-6 py-12">
-
-            <div class="w-full max-w-md">
-
-                @yield('content')
-
-            </div>
-
-        </section>
-
+     <!-- Background -->
+    <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-red-600/10 blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 h-[28rem] w-[28rem] rounded-full bg-red-500/10 blur-3xl"></div>
     </div>
+
+    <main class="relative flex min-h-screen items-center justify-center px-6">
+        @yield('content')
+    </main>
 
 </body>
 

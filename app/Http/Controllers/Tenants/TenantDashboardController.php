@@ -8,8 +8,6 @@ class TenantDashboardController extends Controller
 {
 	public function index()
 	{
-		dd(tenant()->teste);
-
-		return view('welcome');
+		return view('tenants.dashboard');
 	}
 }

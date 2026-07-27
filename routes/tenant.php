@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Tenants\TenantDashboardController;
+use App\Http\Controllers\Tenants\TenantLoginController;
 use App\Http\Controllers\tenants\TenantRegisterController;
-use App\Http\Middleware\TenantCanAccess;
 use Illuminate\Support\Facades\Route;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomainOrSubdomain;
@@ -26,9 +27,15 @@ Route::middleware([
 	'web',
 	InitializeTenancyByDomainOrSubdomain::class,
 	PreventAccessFromCentralDomains::class,
-	// TenantCanAccess::class,
+	'auth',
 ])->group(function () {
-	Route::get('/', [TenantRegisterController::class, 'index'])->name('tenants.home');
+	Route::get('/', [TenantRegisterController::class, 'index'])->name('tenants.home')->withoutMiddleware('auth');
+
+	Route::get('/dashboard', [TenantDashboardController::class, 'index'])->name('tenants.dashboard');
+
+	Route::post('/login', [TenantLoginController::class, 'store'])->name('tenants.login')->withoutMiddleware('auth');
+
+	Route::delete('/logout', [TenantLoginController::class, 'destroy'])->name('tenants.logout');
 
 	Route::post('/register', [TenantRegisterController::class, 'store'])->name('tenants.register');
 });

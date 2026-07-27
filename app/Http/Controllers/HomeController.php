@@ -2,28 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Auth;
+
 class HomeController extends Controller
 {
 	public function index()
 	{
-		// $tenants = Tenant::all();
-		// 		$tenants->each(function ($tenant) {
-		// 			$tenant->run(function () {
-		// 				User::create([
-		// 					'name' => 'Joao',
-		// 					'email' => 'email3@email.com',
-		// 					'password' => bcrypt('123'),
-		// 				]);
-		// 			});
-		// 		});
-		// $tenant = Tenant::find('empresa1');
-		// $tenant->run(function () {
-		// 	User::create([
-		// 		'name' => 'Joao',
-		// 		'email' => 'email3@email.com',
-		// 		'password' => bcrypt('123'),
-		// 	]);
-		// });
+		Auth::loginUsingId(1);
 
 		return view('welcome');
 	}
