@@ -10,7 +10,7 @@ class TenantRegisterController extends Controller
 {
 	public function index()
 	{
-		return view('tenants.home');
+		return view('tenants.register');
 	}
 
 	public function store(Request $request)

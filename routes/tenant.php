@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Tenants\TenantDashboardController;
+use App\Http\Controllers\Tenants\TenantHomeController;
 use App\Http\Controllers\Tenants\TenantLoginController;
 use App\Http\Controllers\tenants\TenantRegisterController;
 use Illuminate\Support\Facades\Route;
@@ -29,7 +30,7 @@ Route::middleware([
 	PreventAccessFromCentralDomains::class,
 	'auth',
 ])->group(function () {
-	Route::get('/', [TenantRegisterController::class, 'index'])->name('tenants.home')->withoutMiddleware('auth');
+	Route::get('/', [TenantHomeController::class, 'index'])->name('tenants.home')->withoutMiddleware('auth');
 
 	Route::get('/dashboard', [TenantDashboardController::class, 'index'])->name('tenants.dashboard');
 
