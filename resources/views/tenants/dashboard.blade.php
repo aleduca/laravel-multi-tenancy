@@ -144,8 +144,8 @@
 
                 </div>
 
-                <div class="h-11 w-11 rounded-full bg-red-600 flex items-center justify-center font-bold">
-                    A
+                <div>
+                  <img class="h-11 w-11 rounded-full bg-red-600 flex items-center justify-center font-bold" src=" {{ auth()->user()->avatar->path }}" alt="">
                 </div>
 
                 <form action="{{ route('tenants.logout') }}" method="post">

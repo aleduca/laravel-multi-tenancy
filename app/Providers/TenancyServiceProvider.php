@@ -25,7 +25,7 @@ class TenancyServiceProvider extends ServiceProvider
 			Events\CreatingTenant::class => [],
 			Events\TenantCreated::class => [
 				JobPipeline::make([
-					Jobs\CreateDatabase::class,
+					// Jobs\CreateDatabase::class,
 					// Jobs\MigrateDatabase::class,
 					// Jobs\SeedDatabase::class,
 
@@ -34,7 +34,7 @@ class TenancyServiceProvider extends ServiceProvider
 
 				])->send(function (Events\TenantCreated $event) {
 					return $event->tenant;
-				})->shouldBeQueued(true), // `false` by default, but you probably want to make this `true` for production.
+				})->shouldBeQueued(false), // `false` by default, but you probably want to make this `true` for production.
 			],
 			Events\SavingTenant::class => [],
 			Events\TenantSaved::class => [],
@@ -46,7 +46,7 @@ class TenancyServiceProvider extends ServiceProvider
 					Jobs\DeleteDatabase::class,
 				])->send(function (Events\TenantDeleted $event) {
 					return $event->tenant;
-				})->shouldBeQueued(true), // `false` by default, but you probably want to make this `true` for production.
+				})->shouldBeQueued(false), // `false` by default, but you probably want to make this `true` for production.
 			],
 
 			// Domain events
