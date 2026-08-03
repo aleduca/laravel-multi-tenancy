@@ -14,7 +14,7 @@ foreach (config('tenancy.central_domains') as $domain) {
 		Route::delete('/logout', [LoginController::class, 'destroy'])->name('central.logout');
 
 		// dashboard admin
-		Route::middleware('verified', IsAdmin::class)
+		Route::middleware(IsAdmin::class, 'verified')
 		->prefix('admin/dashboard')
 		->name('central.admin.')
 		->group(function () {
