@@ -38,7 +38,9 @@ class LoginController extends Controller
 
 			$user = auth()->user();
 
-			return ($user->is_admin) ? dd('dashboard admin') : dd('dashboard client');
+			return ($user->is_admin) ?
+				redirect(route('central.admin.dashboard'))
+			: dd('dashboard client');
 		}
 
 		return back()->withErrors([
@@ -73,8 +75,10 @@ class LoginController extends Controller
 	/**
 	 * Remove the specified resource from storage.
 	 */
-	public function destroy(string $id)
+	public function destroy()
 	{
-		//
+		Auth::logout();
+
+		return redirect(route('central.home'));
 	}
 }

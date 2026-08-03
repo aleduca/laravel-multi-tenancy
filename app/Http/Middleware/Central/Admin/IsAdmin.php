@@ -1,12 +1,13 @@
 <?php
 
-namespace App\Http\Middleware;
+namespace App\Http\Middleware\Central\Admin;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
-class TenantCanAccess
+class IsAdmin
 {
 	/**
 	 * Handle an incoming request.
@@ -15,9 +16,7 @@ class TenantCanAccess
 	 */
 	public function handle(Request $request, Closure $next): Response
 	{
-		$tenant = tenant();
-
-		if ($tenant->status !== 'paid') {
+		if (!Auth::check() || !Auth::user()->is_admin) {
 			abort(403);
 		}
 
