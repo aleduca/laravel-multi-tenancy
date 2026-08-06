@@ -165,16 +165,12 @@
             <div class="text-center">
 
                 <p class="text-sm text-zinc-400">
-
                     Ainda não possui uma conta?
-
                 </p>
 
-                <a href="#"
+                <a href="{{ route('central.user.create') }}"
                    class="mt-2 inline-block font-semibold text-indigo-400 transition hover:text-indigo-300">
-
                     Criar uma conta
-
                 </a>
 
             </div>

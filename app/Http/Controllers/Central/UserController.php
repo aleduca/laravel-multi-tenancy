@@ -1,18 +1,22 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Central;
 
+use App\Http\Controllers\Controller;
+use App\Jobs\Central\SendVerificationEmail;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
-class LoginController extends Controller
+class UserController extends Controller
 {
 	/**
 	 * Display a listing of the resource.
 	 */
 	public function index()
 	{
-		return view('home');
+		//
 	}
 
 	/**
@@ -20,7 +24,7 @@ class LoginController extends Controller
 	 */
 	public function create()
 	{
-		//
+		return view('central.user.create');
 	}
 
 	/**
@@ -29,23 +33,24 @@ class LoginController extends Controller
 	public function store(Request $request)
 	{
 		$data = $request->validate([
-			'email' => 'required|email',
-			'password' => 'required',
+			'name' => 'required',
+			'email' => [
+				'email',
+				Rule::unique('users')
+				->whereNull('tenant_id'),
+			],
+			'password' => 'required|min:3',
 		]);
 
-		if (Auth::attempt($data)) {
-			$request->session()->regenerate();
+		$user = User::create($data);
 
-			$user = auth()->user();
+		// enviar email para ativar a conta
+		SendVerificationEmail::dispatch($user);
 
-			return ($user->is_admin) ?
-				redirect(route('central.admin.dashboard'))
-			: dd('dashboard client');
-		}
+		// fazer a autenticação
+		Auth::login($user);
 
-		return back()->withErrors([
-			'email' => 'As credenciais não batem',
-		]);
+		return back()->with('success', 'User Created');
 	}
 
 	/**
@@ -75,10 +80,8 @@ class LoginController extends Controller
 	/**
 	 * Remove the specified resource from storage.
 	 */
-	public function destroy()
+	public function destroy(string $id)
 	{
-		Auth::logout();
-
-		return redirect(route('central.home'));
+		//
 	}
 }
