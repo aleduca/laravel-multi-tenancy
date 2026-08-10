@@ -1,4 +1,4 @@
-@extends('central.admin.layout')
+@extends('central.client.layout')
 
 @section('content')
 
