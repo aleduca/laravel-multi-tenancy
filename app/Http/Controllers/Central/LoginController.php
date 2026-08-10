@@ -41,7 +41,7 @@ class LoginController extends Controller
 
 			return ($user->is_admin) ?
 				redirect(route('central.admin.dashboard'))
-			: dd('dashboard client');
+			: redirect(route('central.client.dashboard'));
 		}
 
 		return back()->withErrors([

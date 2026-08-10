@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\Central\Admin\DashboardAdminHomeController;
+use App\Http\Controllers\Central\Client\DashboardClientHomeController;
 use App\Http\Controllers\Central\LoginController;
 use App\Http\Controllers\Central\UserController;
 use App\Http\Middleware\Central\Admin\IsAdmin;
+use App\Http\Middleware\Central\Client\IsClient;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Support\Facades\Route;
 
@@ -35,11 +37,11 @@ foreach (config('tenancy.central_domains') as $domain) {
 		});
 
 		// dashboard client
-		Route::middleware('auth', 'verified')
+		Route::middleware(IsClient::class, 'verified')
 		->prefix('client/dashboard')
 		->name('central.client.')
 		->group(function () {
-			//
+			Route::get('/', [DashboardClientHomeController::class, 'index'])->name('dashboard');
 		});
 	});
 }
